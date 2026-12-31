@@ -261,7 +261,7 @@ export function MinutesSlide({ slide }) {
       </p>
       <div className="minute-grid" style={{ '--minute-rows': Math.max(1, Math.ceil((prelimBricks + outRoundBricks) / 14)) }}>
         <CellGrid
-          columns={14}
+          columns={Math.max(14, Math.ceil(Math.sqrt(total)))} // stays square, so long seasons still fit
           gap={1}
           groups={[{ count: prelimBricks, color: '#fffdff', kind: 'prelim' }, { count: outRoundBricks, color: '#fe546f', kind: 'elim' }]}
           label={`${prelim} minutes in prelims, ${elim} in out-rounds. Each brick represents up to ${minutesPerBrick} minutes.`}

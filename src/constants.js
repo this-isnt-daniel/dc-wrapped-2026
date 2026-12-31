@@ -5,8 +5,8 @@ export const ORG_NAME = "The Debaters' Council";
 export const SEASON = 2026;
 export const HASHTAG = '#DCWrapped2026';
 
-// Minutes per speech in the schools format: substantive 7, reply 4.
-export const SUBSTANTIVE_MINUTES = 7;
+// Minutes per speech in the schools format: substantive 8, reply 4.
+export const SUBSTANTIVE_MINUTES = 8;
 export const REPLY_MINUTES = 4;
 
 // Speeches a judge hears in one debate: six of 8 minutes and two replies of 4.
