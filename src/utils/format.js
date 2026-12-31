@@ -12,6 +12,9 @@ export function topShare(percentile) {
   return Math.max(1, Math.round(100 - percentile));
 }
 
+/** A figure below the middle of the circuit gets a slide without the comparison. */
+export const lowerHalf = (percentile) => percentile != null && percentile < 50;
+
 export const fmt1 = (v) => (v == null ? '–' : Number(v).toFixed(1));
 export const fmtMark = (v) => (v == null ? '–' : Number.isInteger(v) ? String(v) : Number(v).toFixed(1));
 export const signed = (v, digits = 1) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(digits)}`;

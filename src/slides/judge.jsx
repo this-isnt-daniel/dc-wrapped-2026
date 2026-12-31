@@ -29,16 +29,16 @@ export function JudgeRoundsSlide({ slide }) {
       <p className="eyebrow rise">This season you judged</p>
       <div className="hero-num rise d1">
         <span className="big-num">{total}</span>
-        <span className="unit">rounds</span>
+        <span className="unit">{total === 1 ? 'round' : 'rounds'}</span>
       </div>
       <div style={{ marginTop: 28 }}>
         <CellGrid
           groups={[{ count: prelims, color: 'var(--white)' }, { count: elims, color: 'var(--red)' }]}
-          label={`${prelims} prelims in white and ${elims} out-rounds in red`}
+          label={`${plural(prelims, 'prelim')} in white and ${plural(elims, 'out-round')} in red`}
         />
       </div>
       <div className="legend" style={{ marginTop: 12 }}>
-        <span><span className="sw" style={{ background: 'var(--white)' }} /><NumberText>{prelims}</NumberText> prelims</span>
+        <span><span className="sw" style={{ background: 'var(--white)' }} /><NumberText>{plural(prelims, 'prelim')}</NumberText></span>
         <span><span className="sw" style={{ background: 'var(--red)' }} /><NumberText>{plural(elims, 'out-round')}</NumberText></span>
       </div>
       <div className="stat-rows s-foot rise d4">
@@ -111,6 +111,21 @@ export function JudgeActivitySlide({ slide }) {
       <p className="body s-foot rise d4">
         {pct >= 90 ? 'Tournaments run on judges like you. Thank you.' : pct >= 60 ? 'A regular on the circuit. Thank you for showing up.' : 'Every round needs a panel. Thanks for being on it.'}
       </p>
+    </div>
+  );
+}
+
+/** Stands in for the activity rank in the lower half of the field. */
+export function JudgeSpeechesSlide({ slide }) {
+  const { speeches } = slide.data;
+  return (
+    <div className="s">
+      <p className="eyebrow rise">This season you marked</p>
+      <div className="hero-num rise d1">
+        <span className="big-num">{speeches}</span>
+        <span className="unit">{speeches === 1 ? 'speech' : 'speeches'}</span>
+      </div>
+      <p className="body s-foot rise d4">Every round needs a panel. Thanks for being on it.</p>
     </div>
   );
 }

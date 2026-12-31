@@ -5,10 +5,15 @@ import { useLayoutEffect, useRef } from 'react';
 import { Student, Medal } from '../ui/Arcade';
 // The 2026 additions: what your Content, Style and Strategy marks say about you.
 import { MeterBar } from '../ui/Charts';
-import { FINISH_LABEL, fmt1, fmtMark, ordinal, signed, topShare, tournamentShort } from '../utils/format';
+import { FINISH_LABEL, fmt1, fmtMark, lowerHalf, ordinal, signed, topShare, tournamentShort } from '../utils/format';
 
-const pctNote = (r) =>
-  r.percentile != null
+const bestMark = (r) => r.best && <>Your best: <NumberText>{fmtMark(r.best.mark)}</NumberText> at <NumberText>{tournamentShort(r.best.tournament)}</NumberText></>;
+
+// The strongest skill's best mark waits for the next slide.
+const pctNote = (r, strongest) =>
+  lowerHalf(r.percentile)
+    ? r.key === strongest ? 'Your strongest skill' : bestMark(r)
+    : r.percentile != null
     ? <>Better than <NumberText>{Math.round(r.percentile) + '%'}</NumberText> of debaters</>
     : r.fieldMean != null
       ? <><NumberText>{signed(r.value - r.fieldMean)}</NumberText> vs the circuit</>
@@ -53,12 +58,12 @@ export function ScoresheetSlide({ slide }) {
               <MeterBar
                 value={r.value}
                 max={r.scale}
-                mark={r.fieldMean}
+                mark={lowerHalf(r.percentile) ? null : r.fieldMean}
                 delay={0.5 + i * 0.4}
-                label={`${r.label} ${fmt1(r.value)} out of ${r.scale}${r.fieldMean != null ? `, circuit average ${fmt1(r.fieldMean)}` : ''}`}
+                label={`${r.label} ${fmt1(r.value)} out of ${r.scale}${r.fieldMean != null && !lowerHalf(r.percentile) ? `, circuit average ${fmt1(r.fieldMean)}` : ''}`}
               />
             </div>
-            <span className="note">{pctNote(r)}</span>
+            <span className="note">{pctNote(r, strongest)}</span>
           </div>
         ))}
       </div>
@@ -68,15 +73,20 @@ export function ScoresheetSlide({ slide }) {
 
 export function EdgeSlide({ slide }) {
   const { strongest } = slide.data;
+  const quiet = lowerHalf(strongest.percentile);
   return (
     <div className="s">
       <SkillEvolution skill={strongest.key}/>
-      <p className="eyebrow rise">Your edge is</p>
+      <p className="eyebrow rise">{quiet ? 'Your strongest skill is' : 'Your edge is'}</p>
       <h2 className="headline rise d1" style={{ marginTop: 8, fontSize: 'clamp(48px, 16vw, 64px)' }}>
         <span className="red">{strongest.label}</span>
       </h2>
       <p className="body rise d2" style={{ marginTop: 10 }}>
-        {strongest.percentile != null
+        {quiet ? strongest.best && <>
+            <span className="edge-percentile">{fmtMark(strongest.best.mark)}<small> / {strongest.scale}</small></span>
+            <span className="edge-share">Your best mark for {strongest.blurb}, at <NumberText>{tournamentShort(strongest.best.tournament)}</NumberText>.</span>
+          </>
+          : strongest.percentile != null
           ? <>
             <span className="edge-percentile" aria-hidden="true">
               Top <AnimatedMark value={strongest.percentile} format={topShare} selector=".edge-percentile"/>%
@@ -132,11 +142,11 @@ export function SeatSlide({ slide }) {
           <span><NumberText>{best.speeches}</NumberText> {best.speeches === 1 ? 'speech' : 'speeches'}</span>
         </div>
       </div>
-      <p className="body seat-comparison">
-        {best.delta === 0 ? 'You matched the circuit average' : (
-          <><b><NumberText>{signed(best.delta)}</NumberText></b> points {best.delta > 0 ? 'above' : 'below'} the circuit average</>
+      {best.delta > -0.05 && <p className="body seat-comparison">
+        {best.delta < 0.05 ? 'You matched the circuit average' : (
+          <><b><NumberText>{signed(best.delta)}</NumberText></b> points above the circuit average</>
         )} for this position.
-      </p>
+      </p>}
       <p className="small">Average speaker score in preliminary rounds.</p>
     </div>
   );

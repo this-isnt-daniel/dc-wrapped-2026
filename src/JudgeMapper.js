@@ -1,7 +1,7 @@
 // Turns GET /api/v1/wrapped/judge into the slide list. A slide is dropped when its data is
 // missing or too thin to say anything: the median judge sits three rounds.
 import { CATEGORIES, DENSE_SLIDE_DURATION, JUDGE_ROUND_MINUTES } from './constants';
-import { tournamentShort } from './utils/format';
+import { lowerHalf, tournamentShort } from './utils/format';
 
 const MIN_SCORED_SPEECHES = 12; // two ballots' worth of substantive speeches
 const MIN_VOTES = 5;
@@ -120,16 +120,23 @@ export function mapJudgeToWrapped(payload) {
     });
     add('judge-hours', 'Listening time', time);
     const validRank = value => Number.isInteger(value) && value > 0 ? value : null;
-    add('judge-activity-ranks', 'Activity by round', {
-      prelimRank: validRank(stats.prelims_activity_rank),
-      outRoundRank: validRank(stats.breaks_activity_rank),
+    const prelimRank = validRank(stats.prelims_activity_rank);
+    const outRoundRank = validRank(stats.breaks_activity_rank);
+    // Without ranks, or with an empty row, this only repeats the split on "Rounds judged".
+    if (prelimRank && outRoundRank && stats.prelims_judged && stats.elims_judged) add('judge-activity-ranks', 'Activity by round', {
+      prelimRank,
+      outRoundRank,
       prelimAverage: page.summary.prelims_judged?.field_mean ?? null,
       outRoundAverage: page.summary.elims_judged?.field_mean ?? null,
       prelims: stats.prelims_judged,
       outRounds: stats.elims_judged,
     });
     if (validRank(stats.activity_rank) && stats.judges_total > 0) {
-      add('judge-activity', 'Activity', { rank: stats.activity_rank, judges: stats.judges_total, percentile: stats.activity_percentile });
+      const percentile = stats.activity_percentile ?? 100 * (1 - (stats.activity_rank - 1) / stats.judges_total);
+      // Every speech they scored, replies included. `speeches_considered` leaves many out.
+      const speeches = (page.positions ?? []).reduce((n, p) => n + (p.count ?? 0), 0);
+      if (!lowerHalf(percentile)) add('judge-activity', 'Activity', { rank: stats.activity_rank, judges: stats.judges_total, percentile });
+      else if (speeches > 0) add('judge-speeches', 'Speeches marked', { speeches });
     }
   }
   if (notices) add('judge-tournaments', 'Noticeboard', notices);

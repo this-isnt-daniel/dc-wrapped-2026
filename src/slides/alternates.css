@@ -1,0 +1,24 @@
+/* Slides that stand in for a ranking when the comparison would be a low one. */
+:is(.arcade-best-win,.arcade-best-speech,.arcade-judge-speeches) .s { justify-content:center; }
+:is(.arcade-best-win,.arcade-best-speech,.arcade-judge-speeches) .s .hero-num { justify-content:center; }
+:is(.arcade-best-win,.arcade-best-speech,.arcade-judge-speeches) .s :is(.eyebrow,.body) { text-align:center; }
+:is(.arcade-best-win,.arcade-best-speech,.arcade-judge-speeches) .s .s-foot { margin-block:clamp(28px,7vh,68px) 0; }
+:is(.arcade-best-win,.arcade-best-speech) .s .body { margin-top:8px; overflow-wrap:anywhere; }
+:is(.arcade-best-win,.arcade-best-speech) .s .big-num { color:var(--gold); }
+:is(.arcade-best-win,.arcade-best-speech) .stat-row { gap:16px; }
+:is(.arcade-best-win,.arcade-best-speech) .stat-row .v { text-align:right; }
+html[data-theme="paprika"] :is(.arcade-best-win,.arcade-best-speech) .s .big-num,
+html[data-theme="paper"] :is(.arcade-best-win,.arcade-best-speech) .s .big-num,
+.arcade-judge-speeches .s .big-num { color:#b53324; }
+.edge-percentile small { font-size:.6em; }
+.rival-more { margin:8px 0 0; font:500 16px/1.2 var(--font-display); }
+@media(max-height:650px) {
+  .rivals-story[data-tied] { gap:8px; }
+  .rivals-story[data-tied] .rival-nameplate { padding:6px 12px; }
+  .rivals-story[data-tied] .rival-nameplate h3 { font-size:18px; }
+  .rivals-story[data-tied] .rival-opponent h3 + h3, .rivals-story[data-tied] .rival-more { margin-top:4px; }
+  .rivals-story[data-tied] .rival-versus { font-size:32px; }
+  .rivals-story[data-tied] .rival-payoff strong { font-size:56px; }
+}
+/* The skill has the second row to itself, so its label stays beside it. */
+.arcade-debater-card .card .stat-row[data-field=skill] { grid-column:1 / -1; }

@@ -75,7 +75,7 @@ export function DebaterCardSlide({ slide, actions }) {
   const share = useShare('dc-wrapped-' + SEASON + '-' + c.firstName.toLowerCase() + '.png', c.firstName + "'s DC Wrapped " + SEASON, actions.toast);
   const finishBadges = { champion: 'Champion', finalist: 'Finalist', semi: 'Semifinalist', quarter: 'Quarterfinalist', octo: 'Octofinalist', broke: 'Break qualifier' };
   const badge = finishBadges[c.furthest] ?? (c.breaks ? 'Break qualifier' : 'Circuit Debater');
-  const selected = ['rounds', 'tournaments', 'average'];
+  const selected = ['rounds', 'tournaments', c.belowAverage && c.strongest ? 'skill' : 'average'];
   const fields = [
     { key: 'rounds', label: 'Rounds debated', value: c.rounds },
     { key: 'tournaments', label: 'Tournaments', value: c.tournaments },
@@ -109,7 +109,7 @@ export function DebaterCardSlide({ slide, actions }) {
           <div className="stat-rows">
             {selected.map((key, index) => {
               const field = fields.find(option => option.key === key);
-              const shortLabels = { rounds: c.rounds === 1 ? 'round' : 'rounds', tournaments: c.tournaments === 1 ? 'tournament' : 'tournaments', average: 'average', skill: 'skill', rank: 'rank', finish: 'best finish' };
+              const shortLabels = { rounds: c.rounds === 1 ? 'round' : 'rounds', tournaments: c.tournaments === 1 ? 'tournament' : 'tournaments', average: 'average', skill: 'top skill', rank: 'rank', finish: 'best finish' };
               return field ? <div key={index} className="stat-row" data-field={key}>
                 <CardStatIcon field={key}/>
                 <span className="card-stat-copy"><span className="v">{field.value}</span><span className="k">{shortLabels[key]}</span></span>

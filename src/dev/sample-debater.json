@@ -1671,16 +1671,16 @@
         "id": 501,
         "name": "Sanduni Jayawardena"
       },
-      "rounds": 6,
-      "wins": 4,
-      "losses": 2
+      "debates": 6,
+      "record": { "wins": 4, "losses": 2, "rate": 66.67 }
     },
     {
       "debater": {
         "id": 502,
         "name": "Ravindu Silva"
       },
-      "rounds": 4
+      "debates": 4,
+      "record": { "wins": 2, "losses": 2, "rate": 50 }
     }
   ],
   "partners": [
