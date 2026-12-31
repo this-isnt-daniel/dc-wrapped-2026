@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" />
+<link rel="icon" href="/dclogo.png" />
+<title>Judge Wrapped storyboard</title>
+<style>
+@font-face{font-family:Pix;font-weight:500;src:url(/fonts/pixelify-sans-latin-500-normal.woff2)}
+@font-face{font-family:Pix;font-weight:700;src:url(/fonts/pixelify-sans-latin-700-normal.woff2)}
+@font-face{font-family:Num;src:url(/fonts/jersey-15-latin.woff2)}
+*{box-sizing:border-box;font-variant-ligatures:none!important}
+body{margin:0;background:#F5E2CE;color:#60271C;font:500 17px/1.45 Pix,monospace}
+main{max-width:1240px;margin:auto;padding:36px 24px 70px}
+h1{font:700 clamp(34px,6vw,54px)/1 Pix;margin:0 0 12px}h2{font:700 28px/1.1 Pix;margin:52px 0 4px}h3{font:700 21px/1.15 Pix;margin:14px 0 6px}
+p{margin:0 0 8px;max-width:66ch}b.n,.n{font:400 1.2em/.8 Num}
+.go{display:inline-block;margin:10px 12px 0 0;background:#B53324;color:#F5E2CE;padding:13px 18px;text-decoration:none;box-shadow:inset 0 -4px #87271C,3px 3px #60271C;font-weight:700}
+.go.alt{background:#DFBC94;color:#60271C;box-shadow:inset 0 -4px #A9764A,3px 3px #60271C}
+a:focus-visible{outline:3px solid #143740;outline-offset:3px}
+.act{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 28px;margin-top:18px}
+.shot{display:block;width:100%;aspect-ratio:390/844;border:2px solid #60271C;box-shadow:5px 5px #A9764A;overflow:hidden;background:#F5E2CE}
+.shot img{width:100%;display:block}
+.sk{position:relative;display:flex;flex-direction:column;padding:13% 7% 8%;background:repeating-linear-gradient(#F5E2CE 0 5px,#EBD2B4 5px 6px)}
+.sk::before{content:'Sketch';position:absolute;right:0;top:0;background:#1F4E5A;color:#F5E2CE;font:500 14px/1 Pix;padding:5px 8px}
+.sk strong{font:700 23px/1.05 Pix}.sk .big{font:400 92px/.72 Num;color:#B53324;margin:14px 0 8px}.sk svg{width:100%;margin-top:auto;display:block}
+.sk small{font:500 14px/1.35 Pix;margin-top:10px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:15px;line-height:1.35}dt{font-weight:700}dd{margin:0}
+.verdict{display:inline-block;font:700 15px/1 Pix;padding:4px 7px;border:2px solid;margin-right:6px}
+.new{color:#1F4E5A}.keep{color:#60271C}.ref{color:#B53324}
+</style>
+</head>
+<body><main>
+<h1>Ten slides for the judges</h1>
+<p>The full recommended order. Five frames are working mockups, two are existing slides kept as they are, and four are sketches. Figures belong to one real judge from the local tracker database. The name is made up.</p>
+<a class="go" href="./">Play the five mockups</a><a class="go alt" href="./?case=quiet">A judge with 3 rounds</a><a class="go alt" href="./?case=busiest">The busiest judge</a>
+
+<h2>You turned up</h2><p>How much of the year went into judging.</p>
+<div class="act">
+<article><a class="shot" href="/?demo=judge&slide=1"><img src="./shots/existing-welcome.png" alt="Existing welcome slide"></a><h3>Welcome</h3><dl><dt>Status</dt><dd class="keep">Keep</dd><dt>Says</dt><dd>This is yours.</dd><dt>Data</dt><dd>first_name, total_judged, tournaments_judged</dd></dl></article>
+<article><a class="shot" href="./?slide=1"><img src="./shots/390-1.png" alt="Rounds mockup"></a><h3>On the bench</h3><dl><dt>Status</dt><dd class="ref">Keep, refine. Absorbs two activity slides</dd><dt>Says</dt><dd>You filled <span class="n">28</span> seats, two of them in finals.</dd><dt>Data</dt><dd>prelims_judged, elims_judged, activity_rank, rounds_judged</dd></dl></article>
+<article><a class="shot" href="./?slide=2"><img src="./shots/390-2.png" alt="Listening time mockup"></a><h3>Listening time</h3><dl><dt>Status</dt><dd class="new">New, derived</dd><dt>Says</dt><dd>That was more than a full day of speeches.</dd><dt>Data</dt><dd>total_judged × <span class="n">56</span> minutes</dd></dl></article>
+<article><div class="shot sk"><strong>Your home from home</strong><div class="big">7</div><strong>rounds at Metho 2026</strong>
+<svg viewBox="0 0 220 230" shape-rendering="crispEdges"><path fill="#60271C" d="M0 0h220v230H0z"/><path fill="#A9764A" d="M6 6h208v218H6z"/><g fill="#FBF0DF" stroke="#60271C" stroke-width="2"><path d="M18 20h88v112H18zM118 18h84v66h-84zM122 96h80v62h-80zM18 144h62v66H18zM90 168h50v42H90zM152 170h40v34h-40z"/></g><g fill="#B53324"><path d="M57 14h10v10H57zM155 12h10v10h-10zM157 90h10v10h-10zM44 138h10v10H44zM110 162h10v10h-10zM167 164h10v10h-10z"/></g><g fill="#60271C" font-family="Num" text-anchor="middle"><text x="62" y="94" font-size="64" fill="#B53324">7</text><text x="160" y="66" font-size="42">6</text><text x="162" y="143" font-size="42">6</text><text x="49" y="190" font-size="36">5</text><text x="115" y="200" font-size="28">3</text><text x="172" y="197" font-size="24">2</text></g></svg><small>A noticeboard, one notice per tournament, sized by rounds.</small></div><h3>Tournament noticeboard</h3><dl><dt>Status</dt><dd class="ref">Replaces Favourite round</dd><dt>Says</dt><dd>Where you spent the season.</dd><dt>Data</dt><dd>page.tournaments[].debates</dd></dl></article>
+</div>
+
+<h2>You picked up the pen</h2><p>How the marks came out.</p>
+<div class="act">
+<article><div class="shot sk"><strong>A typical speech from you earned</strong><div class="big">70.3</div><small style="margin:0">The circuit average is <span class="n">69.6</span></small>
+<svg viewBox="0 0 220 220" shape-rendering="crispEdges"><path fill="#A9764A" d="M10 10h206v210H10z"/><path fill="#FBF0DF" stroke="#60271C" stroke-width="2" d="M5 5h204v208H5z"/><path stroke="#D9B58C" stroke-width="2" d="M5 74h204M5 143h204"/><g font-family="Pix" font-size="16" font-weight="700" fill="#60271C"><text x="16" y="34">First</text><text x="16" y="103">Second</text><text x="16" y="172">Third</text></g><g font-family="Num" font-size="38" fill="#B53324" text-anchor="end"><text x="196" y="40">69.8</text><text x="196" y="109">70.7</text><text x="196" y="178">70.3</text></g><g fill="#DFBC94"><path d="M16 52h180v8H16zM16 121h180v8H16zM16 190h180v8H16z"/></g><g fill="#B53324"><path d="M103 48h8v16h-8zM135 117h8v16h-8zM121 186h8v16h-8z"/></g><g fill="#60271C"><path d="M85 48h3v16h-3zM102 117h3v16h-3zM95 186h3v16h-3z"/></g></svg><small>Red is you, brown is the circuit. The scale fits itself to the data.</small></div><h3>Your average mark</h3><dl><dt>Status</dt><dd class="ref">Refine. Fix the 70 to 80 axis</dd><dt>Says</dt><dd>What a normal speech is worth to you.</dd><dt>Data</dt><dd>average_substantive, positions[]</dd></dl></article>
+<article><a class="shot" href="./?slide=3"><img src="./shots/390-3.png" alt="Tough or generous mockup"></a><h3>Tough or generous</h3><dl><dt>Status</dt><dd class="ref">Combine four slides into one</dd><dt>Says</dt><dd>On par <span class="n">44%</span> of the time. The average judge is at <span class="n">24%</span>.</dd><dt>Data</dt><dd>summary.marking_split: counts and circuit rates</dd></dl></article>
+</div>
+
+<h2>You made the call</h2><p>What you rewarded, and who got your vote.</p>
+<div class="act">
+<article><a class="shot" href="./?slide=4"><img src="./shots/390-4.png" alt="What you reward mockup"></a><h3>What you reward</h3><dl><dt>Status</dt><dd class="new">New, supplied. Replaces two slides</dd><dt>Says</dt><dd>Content earns a little extra from you.</dd><dt>Data</dt><dd>categories[].tilt, tilt_speeches</dd></dl></article>
+<article><div class="shot sk"><strong>Which bench won your vote?</strong><div class="big">14–14</div><strong>Dead even.</strong>
+<svg viewBox="0 0 220 210" shape-rendering="crispEdges"><path fill="#60271C" d="M0 150h100v12H0zM120 150h100v12H120z"/><path fill="#A9764A" d="M6 162h88v44H6zM126 162h88v44h-88z"/><g stroke="#60271C" stroke-width="2"><g fill="#B53324"><path d="M8 116h22v30H8zM39 116h22v30H39zM70 116h22v30H70zM8 80h22v30H8zM39 80h22v30H39zM70 80h22v30H70zM8 44h22v30H8zM39 44h22v30H39zM70 44h22v30H70zM8 8h22v30H8zM39 8h22v30H39z"/></g><g fill="#1F4E5A"><path d="M128 116h22v30h-22zM159 116h22v30h-22zM190 116h22v30h-22zM128 80h22v30h-22zM159 80h22v30h-22zM190 80h22v30h-22zM128 44h22v30h-22zM159 44h22v30h-22zM190 44h22v30h-22zM128 8h22v30h-22zM159 8h22v30h-22z"/></g></g><g font-family="Pix" font-weight="700" font-size="14" fill="#F5E2CE" text-anchor="middle"><text x="50" y="190">Proposition</text><text x="170" y="190">Opposition</text></g></svg><small>One ballot card per vote, stacked on each bench. (The sketch shows fewer.)</small></div><h3>Two benches</h3><dl><dt>Status</dt><dd class="ref">Promoted from a table row</dd><dt>Says</dt><dd>Where your votes landed.</dd><dt>Data</dt><dd>decisions.prop_votes, opp_votes</dd></dl></article>
+</div>
+
+<h2>Take it home</h2><p>One card, then goodbye.</p>
+<div class="act">
+<article><a class="shot" href="./?slide=5"><img src="./shots/390-5.png" alt="Shareable badge mockup"></a><h3>Your badge</h3><dl><dt>Status</dt><dd class="ref">Redesigned. Four facts, not six rows</dd><dt>Says</dt><dd>The season on a lanyard.</dd><dt>Data</dt><dd>Carried from earlier slides only</dd></dl></article>
+<article><a class="shot" href="/?demo=judge&slide=15"><img src="./shots/existing-closing.png" alt="Existing closing slide"></a><h3>That’s a wrap</h3><dl><dt>Status</dt><dd class="keep">Keep</dd><dt>Says</dt><dd>Thank you. See you in 2027.</dd><dt>Data</dt><dd>first_name</dd></dl></article>
+</div>
+</main></body></html>
