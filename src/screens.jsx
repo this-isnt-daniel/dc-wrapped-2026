@@ -18,6 +18,21 @@ function BackLink({ onClick, children = '◂ Back' }) {
 
 const QUIZ_LINK = { new: 'Personality quiz', started: 'Continue the quiz', finished: 'My quiz result' };
 
+/** One link that turns into a choice of sample, in the same spot, so nothing on the page moves. */
+function SampleLinks({ onSample }) {
+  const [open, setOpen] = useState(false);
+  if (!open) {
+    return <button type="button" className="link-btn" style={{ alignSelf: 'flex-start' }} onClick={() => setOpen(true)}>Just looking? See a sample</button>;
+  }
+  return (
+    <div role="group" aria-label="Choose a sample" style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+      {/* The link that had focus is gone, so keyboard users carry on from here. */}
+      <button type="button" className="link-btn" autoFocus onClick={() => onSample('debater')}>Buwaneka, debater</button>
+      <button type="button" className="link-btn" onClick={() => onSample('judge')}>Dinendra, judge</button>
+    </div>
+  );
+}
+
 export function Landing({ onSelectRole, onStartQuiz, quizStatus, onViewPersonalities, onSample }) {
   return (
     <div className="screen landing-screen">
@@ -39,7 +54,7 @@ export function Landing({ onSelectRole, onStartQuiz, quizStatus, onViewPersonali
           </button>
           <button type="button" className="link-btn" onClick={onViewPersonalities}>All 16 speaker types</button>
         </div>
-        <button type="button" className="link-btn" style={{ alignSelf: 'flex-start' }} onClick={onSample}>Just looking? See a sample</button>
+        <SampleLinks onSample={onSample} />
       </div>
     </div>
   );

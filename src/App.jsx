@@ -267,7 +267,7 @@ export default function App() {
         onStartQuiz={startQuiz}
         quizStatus={loadDraft() ? 'started' : loadResult() ? 'finished' : 'new'}
         onViewPersonalities={() => openGallery(false)}
-        onSample={() => { music.prepare(); openSample('debater'); }}
+        onSample={(r) => { music.prepare(); openSample(r); }}
       />
     );
   }
